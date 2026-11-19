@@ -37,6 +37,7 @@ import { React } from "@webpack/common";
 
 import { MacOSVibrancySettings } from "./MacVibrancySettings";
 import { NotificationSection } from "./NotificationSettings";
+import { openPlayground } from "./playground";
 import { WindowsMaterialSettings } from "./WindowsMaterialSettings";
 
 type KeysOfType<Object, Type> = {
@@ -164,6 +165,11 @@ function VencordSettings() {
                         text="View Source Code"
                         action={() => VencordNative.native.openExternal("https://github.com/" + gitRemote)}
                     />
+                    {IS_DEV && <QuickAction
+                        Icon={PaintbrushIcon}
+                        text="Open Component Playground"
+                        action={() => openPlayground()}
+                    />}
                 </QuickActionCard>
             </section>
 
