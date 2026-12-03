@@ -2,7 +2,6 @@
     "$schema": "./node_modules/oxlint/configuration_schema.json",
     "plugins": ["typescript", "react", "import"],
     "jsPlugins": [
-        { "name": "simple-header", "specifier": "eslint-plugin-simple-header" },
         { "name": "@stylistic", "specifier": "@stylistic/eslint-plugin" },
         { "name": "simple-import-sort", "specifier": "eslint-plugin-simple-import-sort" },
         { "name": "path-alias", "specifier": "eslint-plugin-path-alias" }
@@ -37,17 +36,6 @@
                 "react/no-render-return-value": "error",
                 "react/no-string-refs": "error",
                 "react/require-render-return": "error",
-
-                // Since it's only been a month and Vencord has already been stolen
-                // by random skids who rebranded it to "AlphaCord" and erased all license
-                // information
-                "simple-header/header": [
-                    "error",
-                    {
-                        "files": ["scripts/header-new.txt", "scripts/header-old.txt"],
-                        "templates": { "author": [".*", "Vendicated and contributors"] }
-                    }
-                ],
 
                 // Style Rules
                 "@stylistic/jsx-quotes": ["error", "prefer-double"],
@@ -125,23 +113,6 @@
                     }
                 ],
                 "path-alias/no-relative": "error"
-            }
-        },
-        {
-            "files": [
-                "packages/discord-types/**",
-
-                // Third party code that doesn't have our header
-                "src/api/DataStore/index.ts",
-                "src/main/themes/index.ts",
-                "src/main/utils/crxToZip.ts",
-                "src/plugins/shikiCodeblocks.desktop/previewExample.tsx",
-                "src/utils/apng.ts",
-                "src/utils/intlHash.ts",
-                "browser/userscript.meta.js"
-            ],
-            "rules": {
-                "simple-header/header": "off"
             }
         }
     ]

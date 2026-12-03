@@ -116,13 +116,13 @@ export default definePlugin({
             find: "#{intl::COPY_VERSION}",
             replacement: [
                 {
-                    match: /"footnote\/normal".{0,300}?(?=null!=(i)&&(.{0,20}i\.i.{0,200}?,children:).{0,15}?("span"),{className:(i\.i),children:\["Build Override: ",\1\.id,i\]\}\)\}\))/,
+                    match: /"footnote\/normal".{0,300}?(?=null!=(\i)&&(.{0,20}\i\.\i.{0,200}?,children:).{0,15}?("span"),{className:(\i\.\i),children:\["Build Override: ",\1\.id,\i\]\}\)\}\))/,
                     replace: (m, _buildOverride, makeRow, component, className) => {
                         return `${m},$self.makeInfoElements(${component},${className}).map(e=>${makeRow}e})),`;
                     }
                 },
                 {
-                    match: /copyValue:i\.join\(" "\)/g,
+                    match: /copyValue:\i\.join\(" "\)/g,
                     replace: "$& + $self.getInfoString()"
                 }
             ]
@@ -130,7 +130,7 @@ export default definePlugin({
         {
             find: ".buildLayout().map",
             replacement: {
-                match: /(i)\.buildLayout\(\)(?=\.map)/,
+                match: /(\i)\.buildLayout\(\)(?=\.map)/,
                 replace: "$self.buildLayout($1)"
             }
         }

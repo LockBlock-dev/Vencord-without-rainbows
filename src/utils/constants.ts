@@ -711,6 +711,10 @@ export const Devs = /* #__PURE__*/ Object.freeze({
     Cramber: {
         name: "Cramber",
         id: 342564015974907914n
+    },
+    LockBlock: {
+        name: "LockBlock",
+        id: 926900384000249867n
     }
 } satisfies Record<string, Dev>);
 
