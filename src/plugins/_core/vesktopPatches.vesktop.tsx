@@ -11,8 +11,6 @@
 import { Devs } from "@utils/constants";
 import definePlugin from "@utils/types";
 
-import { IS_UNSUPPORTED_VESKTOP_VERSION, isVesktopVersionAtLeast, showUnsupportedVesktopVersionModal } from "./supportHelper";
-
 // Reporter ignores plugin targets, so we need to mock VesktopPatchGlobals & Vesktop version for it to work
 
 if (IS_REPORTER && !IS_VESKTOP) {
@@ -29,21 +27,14 @@ export default definePlugin({
     required: true,
     authors: [Devs.Ven],
 
-    start() {
-        if (IS_UNSUPPORTED_VESKTOP_VERSION) {
-            showUnsupportedVesktopVersionModal();
-        }
-    },
-
     patches: [
         {
             find: ",setSystemTrayApplications",
             replacement: [
                 {
                     // setObservedGamesCallback(detectableDB, callback, currentUserId) {
-                    match: /setObservedGamesCallback\(\i,(\i),\i\)\{/,
+                    match: /setObservedGamesCallback\(i,(i),i\)\{/,
                     replace: "$&return VesktopPatchGlobals.setObservedGamesCallback($1);",
-                    predicate: () => isVesktopVersionAtLeast("1.7.0")
                 },
             ]
         }
